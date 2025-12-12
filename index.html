@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <!-- Header -->
@@ -36,25 +38,22 @@
             <!-- Left Panel: Configuration -->
             <div class="panel config-panel">
                 <h2>⚙️ 配置</h2>
-                
+
                 <!-- API Key Section -->
                 <div class="config-section">
                     <label for="apiKey">API Key</label>
                     <div class="input-group">
-                        <input 
-                            type="password" 
-                            id="apiKey" 
-                            placeholder="请输入您的 MiniMax API Key"
-                            class="input-field"
-                        >
+                        <input type="password" id="apiKey" placeholder="请输入您的 MiniMax API Key" class="input-field">
                         <button class="toggle-visibility" id="toggleKey">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                <circle cx="12" cy="12" r="3" />
                             </svg>
                         </button>
                     </div>
-                    <small class="hint">可在 <a href="https://platform.minimaxi.com/user-center/basic-information/interface-key" target="_blank">MiniMax 平台</a> 获取</small>
+                    <small class="hint">可在 <a
+                            href="https://platform.minimaxi.com/user-center/basic-information/interface-key"
+                            target="_blank">MiniMax 平台</a> 获取</small>
                 </div>
 
                 <!-- Batch Count Section -->
@@ -62,14 +61,7 @@
                     <label for="batchCount">生成次数</label>
                     <div class="counter-group">
                         <button class="counter-btn" id="decreaseCount">-</button>
-                        <input 
-                            type="number" 
-                            id="batchCount" 
-                            value="1" 
-                            min="1" 
-                            max="10"
-                            class="counter-input"
-                        >
+                        <input type="number" id="batchCount" value="1" min="1" max="10" class="counter-input">
                         <button class="counter-btn" id="increaseCount">+</button>
                     </div>
                     <small class="hint">一次批量生成 1-10 个音色</small>
@@ -87,63 +79,143 @@
                 </div>
             </div>
 
-            <!-- Middle Panel: Prompt Editor -->
+            <!-- Middle Panel: Editor -->
             <div class="panel editor-panel">
-                <h2>✍️ Prompt 编辑器</h2>
-                
-                <!-- Voice Description -->
-                <div class="editor-section">
-                    <label for="voicePrompt">音色描述</label>
-                    <textarea 
-                        id="voicePrompt" 
-                        class="textarea-field"
-                        placeholder="描述您想要的音色特征，例如：讲述悬疑故事的播音员，声音低沉富有磁性..."
-                        rows="5"
-                    >讲述悬疑故事的播音员，声音低沉富有磁性，语速时快时慢，营造紧张神秘的氛围。</textarea>
-                    <div class="char-count" id="promptCharCount">0 / 500 字符</div>
+                <h2>✍️ 编辑器</h2>
+
+                <!-- Mode Tabs -->
+                <div class="mode-tabs">
+                    <button class="tab-btn active" data-mode="single">📝 单条模式</button>
+                    <button class="tab-btn" data-mode="batch">📊 批量模式</button>
                 </div>
 
-                <!-- Preview Text -->
-                <div class="editor-section">
-                    <label for="previewText">试听文本</label>
-                    <textarea 
-                        id="previewText" 
-                        class="textarea-field"
-                        placeholder="输入用于生成试听音频的文本内容..."
-                        rows="5"
-                    >夜深了，古屋里只有他一人。窗外传来若有若无的脚步声，他屏住呼吸，慢慢地，慢慢地，走向那扇吱呀作响的门……</textarea>
-                    <div class="char-count" id="previewCharCount">0 / 500 字符</div>
-                    <small class="hint cost-hint">💰 费用：2 元/万字符</small>
+                <!-- Single Mode -->
+                <div id="singleMode" class="mode-content active">
+                    <!-- Voice Description -->
+                    <div class="editor-section">
+                        <label for="voicePrompt">音色描述</label>
+                        <textarea id="voicePrompt" class="textarea-field"
+                            placeholder="描述您想要的音色特征，例如：讲述悬疑故事的播音员，声音低沉富有磁性..."
+                            rows="5">讲述悬疑故事的播音员，声音低沉富有磁性，语速时快时慢，营造紧张神秘的氛围。</textarea>
+                        <div class="char-count" id="promptCharCount">0 / 500 字符</div>
+                    </div>
+
+                    <!-- Preview Text -->
+                    <div class="editor-section">
+                        <label for="previewText">试听文本</label>
+                        <textarea id="previewText" class="textarea-field" placeholder="输入用于生成试听音频的文本内容..."
+                            rows="5">夜深了，古屋里只有他一人。窗外传来若有若无的脚步声，他屏住呼吸，慢慢地，慢慢地，走向那扇吱呀作响的门……</textarea>
+                        <div class="char-count" id="previewCharCount">0 / 500 字符</div>
+                        <small class="hint cost-hint">💰 费用：2 元/万字符</small>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="clearBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="3 6 5 6 21 6" />
+                                <path
+                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                            </svg>
+                            清空
+                        </button>
+                        <button class="btn btn-primary" id="generateBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg>
+                            <span id="generateBtnText">开始生成</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Action Buttons -->
-                <div class="action-buttons">
-                    <button class="btn btn-secondary" id="clearBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <polyline points="3 6 5 6 21 6"/>
-                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <!-- Batch Mode -->
+                <div id="batchMode" class="mode-content hidden">
+                    <!-- CSV Upload Zone -->
+                    <div class="upload-zone" id="uploadZone">
+                        <input type="file" id="csvFile" accept=".csv" style="display: none;">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
                         </svg>
-                        清空
-                    </button>
-                    <button class="btn btn-primary" id="generateBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <polygon points="5 3 19 12 5 21 5 3"/>
-                        </svg>
-                        <span id="generateBtnText">开始生成</span>
-                    </button>
+                        <p>拖拽 CSV 文件到此处</p>
+                        <p class="upload-hint-sub">或 <span class="upload-link" id="selectFileLink">点击选择文件</span></p>
+                        <small class="hint">CSV 格式：filename, prompt, preview_text</small>
+                    </div>
+
+                    <!-- Batch Stats -->
+                    <div id="batchStats" class="batch-stats hidden">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalRows">0</div>
+                            <div class="stat-label">总行数</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="validRows">0</div>
+                            <div class="stat-label">有效行</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="processedRows">0</div>
+                            <div class="stat-label">已处理</div>
+                        </div>
+                    </div>
+
+                    <!-- Data Preview Table -->
+                    <div id="dataPreview" class="data-preview hidden">
+                        <h3>数据预览</h3>
+                        <div class="table-wrapper">
+                            <table id="previewTable" class="preview-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>文件名</th>
+                                        <th>音色描述</th>
+                                        <th>试听文本</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="previewTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Batch Action Buttons -->
+                    <div class="action-buttons hidden" id="batchActions">
+                        <button class="btn btn-secondary" id="clearBatchBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="3 6 5 6 21 6" />
+                                <path
+                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                            </svg>
+                            清除数据
+                        </button>
+                        <button class="btn btn-primary" id="batchGenerateBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg>
+                            批量生成
+                        </button>
+                        <button class="btn btn-secondary hidden" id="exportResultsBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            导出结果
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- Right Panel: Results -->
             <div class="panel results-panel">
                 <h2>🎵 生成结果</h2>
-                
+
                 <div id="resultsContainer" class="results-container">
                     <div class="empty-state">
                         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M9 18V5l12-2v13"/>
-                            <circle cx="6" cy="18" r="3"/>
-                            <circle cx="18" cy="16" r="3"/>
+                            <path d="M9 18V5l12-2v13" />
+                            <circle cx="6" cy="18" r="3" />
+                            <circle cx="18" cy="16" r="3" />
                         </svg>
                         <p>暂无生成结果</p>
                         <small>配置参数后点击"开始生成"</small>
@@ -169,4 +241,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
