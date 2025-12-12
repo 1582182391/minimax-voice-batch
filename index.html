@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMax 音色设计工作台</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L4 9V23L16 30L28 23V9L16 2Z" fill="url(#gradient1)" />
+                    <defs>
+                        <linearGradient id="gradient1" x1="4" y1="2" x2="28" y2="30">
+                            <stop offset="0%" stop-color="#667eea" />
+                            <stop offset="100%" stop-color="#764ba2" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>MiniMax 音色设计工作台</h1>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span>就绪</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel: Configuration -->
+            <div class="panel config-panel">
+                <h2>⚙️ 配置</h2>
+                
+                <!-- API Key Section -->
+                <div class="config-section">
+                    <label for="apiKey">API Key</label>
+                    <div class="input-group">
+                        <input 
+                            type="password" 
+                            id="apiKey" 
+                            placeholder="请输入您的 MiniMax API Key"
+                            class="input-field"
+                        >
+                        <button class="toggle-visibility" id="toggleKey">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <small class="hint">可在 <a href="https://platform.minimaxi.com/user-center/basic-information/interface-key" target="_blank">MiniMax 平台</a> 获取</small>
+                </div>
+
+                <!-- Batch Count Section -->
+                <div class="config-section">
+                    <label for="batchCount">生成次数</label>
+                    <div class="counter-group">
+                        <button class="counter-btn" id="decreaseCount">-</button>
+                        <input 
+                            type="number" 
+                            id="batchCount" 
+                            value="1" 
+                            min="1" 
+                            max="10"
+                            class="counter-input"
+                        >
+                        <button class="counter-btn" id="increaseCount">+</button>
+                    </div>
+                    <small class="hint">一次批量生成 1-10 个音色</small>
+                </div>
+
+                <!-- Quick Presets -->
+                <div class="config-section">
+                    <label>快速预设</label>
+                    <div class="preset-buttons">
+                        <button class="preset-btn" data-preset="suspense">悬疑播音</button>
+                        <button class="preset-btn" data-preset="gentle">温柔女声</button>
+                        <button class="preset-btn" data-preset="energetic">活力主播</button>
+                        <button class="preset-btn" data-preset="professional">专业解说</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Panel: Prompt Editor -->
+            <div class="panel editor-panel">
+                <h2>✍️ Prompt 编辑器</h2>
+                
+                <!-- Voice Description -->
+                <div class="editor-section">
+                    <label for="voicePrompt">音色描述</label>
+                    <textarea 
+                        id="voicePrompt" 
+                        class="textarea-field"
+                        placeholder="描述您想要的音色特征，例如：讲述悬疑故事的播音员，声音低沉富有磁性..."
+                        rows="5"
+                    >讲述悬疑故事的播音员，声音低沉富有磁性，语速时快时慢，营造紧张神秘的氛围。</textarea>
+                    <div class="char-count" id="promptCharCount">0 / 500 字符</div>
+                </div>
+
+                <!-- Preview Text -->
+                <div class="editor-section">
+                    <label for="previewText">试听文本</label>
+                    <textarea 
+                        id="previewText" 
+                        class="textarea-field"
+                        placeholder="输入用于生成试听音频的文本内容..."
+                        rows="5"
+                    >夜深了，古屋里只有他一人。窗外传来若有若无的脚步声，他屏住呼吸，慢慢地，慢慢地，走向那扇吱呀作响的门……</textarea>
+                    <div class="char-count" id="previewCharCount">0 / 500 字符</div>
+                    <small class="hint cost-hint">💰 费用：2 元/万字符</small>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="clearBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        清空
+                    </button>
+                    <button class="btn btn-primary" id="generateBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <span id="generateBtnText">开始生成</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Results -->
+            <div class="panel results-panel">
+                <h2>🎵 生成结果</h2>
+                
+                <div id="resultsContainer" class="results-container">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M9 18V5l12-2v13"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <circle cx="18" cy="16" r="3"/>
+                        </svg>
+                        <p>暂无生成结果</p>
+                        <small>配置参数后点击"开始生成"</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <a href="https://platform.minimaxi.com" target="_blank">MiniMax API</a></p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p id="loadingText">正在生成音色...</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
